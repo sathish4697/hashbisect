@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hashbisect"
+version = "0.1.0"
+description = "Reconciles a ledger between source and warehouse by recursive range checksums over dialect-canonical rows."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "hashbisect contributors" }]
+dependencies = [
+  "duckdb>=2.0",
+  "numpy>=2.1",
+  "sqlglot>=30.0",
+  "typer>=0.29",
+  "rich>=15.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9.0", "ruff>=0.15", "pyyaml>=6.0"]
+
+[project.scripts]
+hashbisect = "hashbisect.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hashbisect"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011"]
